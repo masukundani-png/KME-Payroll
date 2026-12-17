@@ -1,5 +1,8 @@
 # KME Payroll
 
+**Live demo:** https://masukundani-png.github.io/KME-Payroll/ (sample data in your browser)  
+**Portfolio:** https://masukundani-png.github.io/
+
 Employees, monthly pay runs, tax and payslip figures with an approval step. Part of the KME business suite: it shares sign-in with the other KME apps and shares run totals with them.
 
 ## What it does
