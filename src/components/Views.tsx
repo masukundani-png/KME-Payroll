@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Plus } from 'lucide-react';
 import { addEmployee, adjustLine, approveRun, createRun, discardRun, markPaid, overview, refreshRun, runTotals, setActive, updateEmployee } from '../payroll';
 import { actor, clearAll, loadSample, run } from '../store';
+import { liveMode } from '../lib/supabase';
 import { MAX_PENSION_PCT } from '../tax';
 import type { Db, Employee, PayRun, RunStatus, View } from '../types';
 import { EmptyState, ErrorLine, Field, Modal, Pill, ghostBtn, inputCls, money, primaryBtn, type Tone } from './ui';
@@ -27,7 +28,7 @@ export function Overview({ db, onGo }: { db: Db; onGo: (v: View) => void }) {
     return (
       <EmptyState title="No payroll data yet" body="Add your first employee to begin, or load sample data to look around.">
         <button type="button" className={primaryBtn} onClick={() => onGo('employees')}>Add an employee</button>
-        <button type="button" className={ghostBtn} onClick={loadSample}>Load sample data</button>
+        {!liveMode && <button type="button" className={ghostBtn} onClick={loadSample}>Load sample data</button>}
       </EmptyState>
     );
   const o = overview(db);
@@ -49,7 +50,7 @@ export function Overview({ db, onGo }: { db: Db; onGo: (v: View) => void }) {
           <p className="mt-2 text-xs text-slate-500">Retirement contributions and other deductions are paid on to their funds and are not shown here.</p>
         </section>
       )}
-      <p className="text-xs text-slate-500">Planning tool using simplified 2025/26 South African rates: it leaves out medical credits, age rebates and fringe benefits. Only run totals are shared with KME BI, never individual pay. <button type="button" onClick={clearAll} className="underline hover:text-slate-300 cursor-pointer">Clear all data</button></p>
+      <p className="text-xs text-slate-500">Planning tool using simplified 2025/26 South African rates: it leaves out medical credits, age rebates and fringe benefits. Only run totals are shared with KME BI, never individual pay. {!liveMode && <button type="button" onClick={clearAll} className="underline hover:text-slate-300 cursor-pointer">Clear all data</button>}</p>
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { makeId } from './ids';
 import { computePay, MAX_PENSION_PCT, round2 } from './tax';
 import type { Actor, Db, Employee, PayRun, Payslip } from './types';
 
@@ -21,7 +22,7 @@ export function addEmployee(db: Db, i: EmployeeInput): Result {
   const err = validateEmployee(i);
   if (err) return fail(err);
   const seq = db.seq + 1;
-  return { ok: true, db: { ...db, seq, employees: [...db.employees, { ...i, name: i.name.trim(), department: i.department.trim(), id: `EMP-${seq}`, active: true }] } };
+  return { ok: true, db: { ...db, seq, employees: [...db.employees, { ...i, name: i.name.trim(), department: i.department.trim(), id: makeId('EMP', seq), active: true }] } };
 }
 export function updateEmployee(db: Db, id: string, i: EmployeeInput): Result {
   if (!db.employees.some((e) => e.id === id)) return fail('Employee not found.');
@@ -53,7 +54,7 @@ export function createRun(db: Db, period: string, by: string, now = new Date()):
   const staff = db.employees.filter((e) => e.active);
   if (!staff.length) return fail('Add at least one active employee first.');
   const seq = db.seq + 1;
-  const run: PayRun = { id: `RUN-${seq}`, period, status: 'Draft', preparedBy: by, preparedAt: now.toISOString(), lines: staff.map((e) => payslip(e)) };
+  const run: PayRun = { id: makeId('RUN', seq), period, status: 'Draft', preparedBy: by, preparedAt: now.toISOString(), lines: staff.map((e) => payslip(e)) };
   return { ok: true, db: { ...db, seq, runs: [run, ...db.runs] } };
 }
 
